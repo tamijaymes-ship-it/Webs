@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADI SCRAPPER | Advanced Web Scraping & Security Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.0.0/tsparticles.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <!-- WebGL Background -->
+    <div id="webgl-bg"></div>
+    
+    <!-- Particle System -->
+    <div id="particles-container"></div>
+    
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="floating-element el1"><i class="fas fa-code"></i></div>
+        <div class="floating-element el2"><i class="fas fa-shield-alt"></i></div>
+        <div class="floating-element el3"><i class="fas fa-server"></i></div>
+        <div class="floating-element el4"><i class="fas fa-bolt"></i></div>
+        <div class="floating-element el5"><i class="fas fa-robot"></i></div>
+    </div>
+    
+    <!-- Audio Visualizer -->
+    <canvas id="audio-visualizer"></canvas>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Enhanced Header -->
+        <header class="header">
+            <div class="header-bg">
+                <div class="grid-bg"></div>
+                <div class="scan-line"></div>
+            </div>
+            
+            <div class="logo-container">
+                <div class="hologram-logo">
+                    <div class="hologram-base"></div>
+                    <div class="hologram-beam"></div>
+                    <div class="hologram-image">
+                        <div class="hologram-text">
+                            <span class="hologram-letter" style="--i:1">A</span>
+                            <span class="hologram-letter" style="--i:2">D</span>
+                            <span class="hologram-letter" style="--i:3">I</span>
+                            <span class="hologram-letter" style="--i:4">S</span>
+                            <span class="hologram-letter" style="--i:5">C</span>
+                            <span class="hologram-letter" style="--i:6">R</span>
+                            <span class="hologram-letter" style="--i:7">A</span>
+                            <span class="hologram-letter" style="--i:8">P</span>
+                            <span class="hologram-letter" style="--i:9">P</span>
+                            <span class="hologram-letter" style="--i:10">E</span>
+                            <span class="hologram-letter" style="--i:11">R</span>
+                        </div>
+                    </div>
+                    <div class="hologram-glow"></div>
+                </div>
+                
+                <div class="logo-text">
+                    <h1 class="logo-title glitch" data-text="ADI SCRAPPER">ADI SCRAPPER</h1>
+                    <div class="tagline">
+                        <span class="tagline-word">Advanced</span>
+                        <span class="tagline-word">Web</span>
+                        <span class="tagline-word">Scraping</span>
+                        <span class="tagline-word">Platform</span>
+                    </div>
+                    <div class="version-badge">
+                        <i class="fas fa-star"></i>
+                        <span>v5.0 Quantum</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="header-controls">
+                <div class="control-group">
+                    <button class="control-btn" id="themeToggle">
+                        <i class="fas fa-palette"></i>
+                        <span>Theme</span>
+                    </button>
+                    <button class="control-btn" id="audioToggle">
+                        <i class="fas fa-volume-up"></i>
+                        <span>Sound</span>
+                    </button>
+                    <button class="control-btn" id="effectsToggle">
+                        <i class="fas fa-magic"></i>
+                        <span>Effects</span>
+                    </button>
+                </div>
+                
+                <div class="user-panel">
+                    <div class="user-avatar">
+                        <div class="avatar-ring"></div>
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <div class="user-info">
+                        <h3>Welcome, <span class="username">Scraper</span></h3>
+                        <p>Session: <span id="sessionId">QS-2024-001</span></p>
+                    </div>
+                </div>
+                
+                <div class="owner-signature">
+                    <div class="signature-glow"></div>
+                    <i class="fas fa-crown"></i>
+                    <span>Creator: <strong class="neon-text">Adixtpy</strong></span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Dashboard -->
+        <main class="main-dashboard">
+            <!-- Stats Panel -->
+            <div class="stats-panel">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-globe"></i>
+                        <div class="stat-pulse"></div>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Websites Scanned</h4>
+                        <p class="stat-value" id="websitesScanned">1,247</p>
+                        <div class="stat-progress">
+                            <div class="progress-bar" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shield-alt"></i>
+                        <div class="stat-pulse"></div>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Vulnerabilities Found</h4>
+                        <p class="stat-value" id="vulnFound">324</p>
+                        <div class="stat-progress">
+                            <div class="progress-bar" style="width: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-database"></i>
+                        <div class="stat-pulse"></div>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Data Collected</h4>
+                        <p class="stat-value" id="dataCollected">4.7TB</p>
+                        <div class="stat-progress">
+                            <div class="progress-bar" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-bolt"></i>
+                        <div class="stat-pulse"></div>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Scan Speed</h4>
+                        <p class="stat-value" id="scanSpeed">1.2s</p>
+                        <div class="stat-progress">
+                            <div class="progress-bar" style="width: 95%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Content Grid -->
+            <div class="content-grid">
+                <!-- Scraper Panel -->
+                <div class="main-panel scraper-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fas fa-robot"></i>
+                            <h2>Quantum Scraper</h2>
+                            <div class="status-badge active">ACTIVE</div>
+                        </div>
+                        <div class="panel-actions">
+                            <button class="panel-btn" id="presetBtn">
+                                <i class="fas fa-sliders-h"></i>
+                                Presets
+                            </button>
+                            <button class="panel-btn" id="historyBtn">
+                                <i class="fas fa-history"></i>
+                                History
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-content">
+                        <div class="scraper-controls">
+                            <div class="control-section">
+                                <label class="control-label">
+                                    <i class="fas fa-target"></i>
+                                    Target Configuration
+                                </label>
+                                <div class="url-input-group">
+                                    <div class="input-prefix">
+                                        <span>https://</span>
+                                        <div class="protocol-selector">
+                                            <button class="protocol-btn active">HTTPS</button>
+                                            <button class="protocol-btn">HTTP</button>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="targetUrl" 
+                                           placeholder="example.com/path" 
+                                           autocomplete="off"
+                                           class="neon-input">
+                                    <div class="input-suffix">
+                                        <button class="suffix-btn" id="scanPortsBtn">
+                                            <i class="fas fa-network-wired"></i>
+                                        </button>
+                                        <button class="suffix-btn" id="validateBtn">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="scanner-presets">
+                                <div class="preset-grid">
+                                    <div class="preset-card active" data-preset="quick">
+                                        <i class="fas fa-bolt"></i>
+                                        <span>Quick Scan</span>
+                                    </div>
+                                    <div class="preset-card" data-preset="deep">
+                                        <i class="fas fa-search-plus"></i>
+                                        <span>Deep Crawl</span>
+                                    </div>
+                                    <div class="preset-card" data-preset="security">
+                                        <i class="fas fa-shield-alt"></i>
+                                        <span>Security Audit</span>
+                                    </div>
+                                    <div class="preset-card" data-preset="api">
+                                        <i class="fas fa-code"></i>
+                                        <span>API Discovery</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="advanced-options">
+                                <div class="options-header">
+                                    <h3><i class="fas fa-cogs"></i> Advanced Options</h3>
+                                    <button class="toggle-btn" id="toggleOptions">
+                                        <i class="fas fa-chevron-down"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="options-grid" id="optionsGrid">
+                                    <div class="option-row">
+                                        <div class="option-item">
+                                            <input type="checkbox" id="opt1" checked>
+                                            <label for="opt1">
+                                                <i class="fas fa-server"></i>
+                                                <span>Backend Detection</span>
+                                                <span class="option-desc">Identify server technologies</span>
+                                            </label>
+                                        </div>
+                                        <div class="option-item">
+                                            <input type="checkbox" id="opt2" checked>
+                                            <label for="opt2">
+                                                <i class="fas fa-bug"></i>
+                                                <span>Vulnerability Scan</span>
+                                                <span class="option-desc">Find security weaknesses</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="option-row">
+                                        <div class="option-item">
+                                            <input type="checkbox" id="opt3">
+                                            <label for="opt3">
+                                                <i class="fas fa-sitemap"></i>
+                                                <span>Full Sitemap</span>
+                                                <span class="option-desc">Generate complete sitemap</span>
+                                            </label>
+                                        </div>
+                                        <div class="option-item">
+                                            <input type="checkbox" id="opt4" checked>
+                                            <label for="opt4">
+                                                <i class="fas fa-download"></i>
+                                                <span>Asset Download</span>
+                                                <span class="option-desc">Download all resources</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="option-row">
+                                        <div class="option-item">
+                                            <input type="number" id="depthLimit" value="3" min="1" max="10">
+                                            <label for="depthLimit">
+                                                <i class="fas fa-layer-group"></i>
+                                                <span>Crawl Depth</span>
+                                                <span class="option-desc">Maximum recursion level</span>
+                                            </label>
+                                        </div>
+                                        <div class="option-item">
+                                            <input type="number" id="threadCount" value="10" min="1" max="50">
+                                            <label for="threadCount">
+                                                <i class="fas fa-tachometer-alt"></i>
+                                                <span>Threads</span>
+                                                <span class="option-desc">Concurrent requests</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="scanner-actions">
+                                <button class="scanner-btn primary" id="startScanner">
+                                    <div class="btn-content">
+                                        <i class="fas fa-play"></i>
+                                        <span>INITIATE SCAN</span>
+                                    </div>
+                                    <div class="btn-glow"></div>
+                                    <div class="btn-pulse"></div>
+                                </button>
+                                
+                                <button class="scanner-btn secondary" id="stopScanner">
+                                    <i class="fas fa-stop"></i>
+                                    <span>ABORT</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="scanner-output">
+                            <div class="output-header">
+                                <h3><i class="fas fa-terminal"></i> Scanner Output</h3>
+                                <div class="output-actions">
+                                    <button class="output-btn" id="clearOutput">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                    <button class="output-btn" id="exportOutput">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="output-console" id="scannerConsole">
+                                <div class="console-line info">
+                                    <span class="timestamp">[12:34:56]</span>
+                                    <span class="message">Quantum Scanner initialized...</span>
+                                </div>
+                                <div class="console-line success">
+                                    <span class="timestamp">[12:34:57]</span>
+                                    <span class="message">All systems operational</span>
+                                </div>
+                                <div class="console-line warning">
+                                    <span class="timestamp">[12:34:58]</span>
+                                    <span class="message">Waiting for target input</span>
+                                </div>
+                            </div>
+                            
+                            <div class="live-stats">
+                                <div class="live-stat">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Duration: <strong id="scanDuration">00:00</strong></span>
+                                </div>
+                                <div class="live-stat">
+                                    <i class="fas fa-file"></i>
+                                    <span>Files: <strong id="fileCount">0</strong></span>
+                                </div>
+                                <div class="live-stat">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>Speed: <strong id="scanSpeedLive">0 req/s</strong></span>
+                                </div>
+                                <div class="live-stat">
+                                    <i class="fas fa-memory"></i>
+                                    <span>Memory: <strong id="memoryUsage">0 MB</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tools Panel -->
+                <div class="tools-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <i class="fas fa-toolbox"></i>
+                            <h2>Advanced Tools</h2>
+                            <div class="status-badge online">ONLINE</div>
+                        </div>
+                    </div>
+                    
+                    <div class="panel-content">
+                        <div class="tools-grid">
+                            <!-- File Analyzer -->
+                            <div class="tool-card large">
+                                <div class="tool-header">
+                                    <i class="fas fa-file-upload"></i>
+                                    <h3>File Analyzer</h3>
+                                </div>
+                                <div class="tool-content">
+                                    <div class="file-drop-zone" id="fileDropZone">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                        <p>Drag & Drop files here</p>
+                                        <span class="file-size">Max 100MB per file</span>
+                                        <input type="file" id="fileInput" multiple hidden>
+                                    </div>
+                                    <div class="file-list" id="fileList"></div>
+                                    <button class="tool-action-btn" id="analyzeBtn">
+                                        <i class="fas fa-search"></i>
+                                        ANALYZE FILES
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Network Tools -->
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <i class="fas fa-network-wired"></i>
+                                    <h3>Network</h3>
+                                </div>
+                                <div class="tool-buttons">
+                                    <button class="tool-btn" data-tool="ip">
+                                        <i class="fas fa-search-location"></i>
+                                        IP Lookup
+                                    </button>
+                                    <button class="tool-btn" data-tool="dns">
+                                        <i class="fas fa-globe"></i>
+                                        DNS Check
+                                    </button>
+                                    <button class="tool-btn" data-tool="ping">
+                                        <i class="fas fa-signal"></i>
+                                        Ping Test
+                                    </button>
+                                    <button class="tool-btn" data-tool="whois">
+                                        <i class="fas fa-user-secret"></i>
+                                        WHOIS
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Security Scanner -->
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <h3>Security</h3>
+                                </div>
+                                <div class="tool-buttons">
+                                    <button class="tool-btn" data-tool="ssl">
+                                        <i class="fas fa-lock"></i>
+                                        SSL Check
+                                    </button>
+                                    <button class="tool-btn" data-tool="headers">
+                                        <i class="fas fa-heading"></i>
+                                        Headers
+                                    </button>
+                                    <button class="tool-btn" data-tool="ports">
+                                        <i class="fas fa-plug"></i>
+                                        Port Scan
+                                    </button>
+                                    <button class="tool-btn" data-tool="subdomains">
+                                        <i class="fas fa-sitemap"></i>
+                                        Subdomains
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Data Tools -->
+                            <div class="tool-card">
+                                <div class="tool-header">
+                                    <i class="fas fa-database"></i>
+                                    <h3>Data Tools</h3>
+                                </div>
+                                <div class="tool-buttons">
+                                    <button class="tool-btn" data-tool="json">
+                                        <i class="fas fa-code"></i>
+                                        JSON Formatter
+                                    </button>
+                                    <button class="tool-btn" data-tool="encode">
+                                        <i class="fas fa-key"></i>
+                                        Encode/Decode
+                                    </button>
+                                    <button class="tool-btn" data-tool="hash">
+                                        <i class="fas fa-fingerprint"></i>
+                                        Hash Generator
+                                    </button>
+                                    <button class="tool-btn" data-tool="regex">
+                                        <i class="fas fa-terminal"></i>
+                                        Regex Tester
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- System Monitor -->
+                        <div class="system-monitor">
+                            <div class="monitor-header">
+                                <i class="fas fa-heartbeat"></i>
+                                <h3>System Monitor</h3>
+                                <div class="monitor-status">
+                                    <span class="status-dot online"></span>
+                                    Optimal
+                                </div>
+                            </div>
+                            
+                            <div class="monitor-grid">
+                                <div class="monitor-item">
+                                    <div class="monitor-label">
+                                        <i class="fas fa-microchip"></i>
+                                        CPU Usage
+                                    </div>
+                                    <div class="monitor-value" id="cpuUsage">24%</div>
+                                    <div class="monitor-bar">
+                                        <div class="bar-fill cpu-fill"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="monitor-item">
+                                    <div class="monitor-label">
+                                        <i class="fas fa-memory"></i>
+                                        Memory
+                                    </div>
+                                    <div class="monitor-value" id="memoryUsageMonitor">1.2/4GB</div>
+                                    <div class="monitor-bar">
+                                        <div class="bar-fill memory-fill"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="monitor-item">
+                                    <div class="monitor-label">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                        Network
+                                    </div>
+                                    <div class="monitor-value" id="networkSpeed">124 KB/s</div>
+                                    <div class="monitor-bar">
+                                        <div class="bar-fill network-fill"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="monitor-item">
+                                    <div class="monitor-label">
+                                        <i class="fas fa-hdd"></i>
+                                        Storage
+                                    </div>
+                                    <div class="monitor-value" id="storageUsage">45%</div>
+                                    <div class="monitor-bar">
+                                        <div class="bar-fill storage-fill"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Results Panel -->
+            <div class="results-panel">
+                <div class="panel-header">
+                    <div class="panel-title">
+                        <i class="fas fa-chart-bar"></i>
+                        <h2>Scan Results</h2>
+                    </div>
+                    <div class="results-filter">
+                        <select id="resultsFilter" class="filter-select">
+                            <option value="all">All Results</option>
+                            <option value="security">Security</option>
+                            <option value="performance">Performance</option>
+                            <option value="seo">SEO</option>
+                            <option value="assets">Assets</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="results-content">
+                    <div class="results-tabs">
+                        <button class="result-tab active" data-tab="overview">
+                            <i class="fas fa-eye"></i>
+                            Overview
+                        </button>
+                        <button class="result-tab" data-tab="vulnerabilities">
+                            <i class="fas fa-bug"></i>
+                            Vulnerabilities
+                        </button>
+                        <button class="result-tab" data-tab="assets">
+                            <i class="fas fa-file"></i>
+                            Assets
+                        </button>
+                        <button class="result-tab" data-tab="performance">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Performance
+                        </button>
+                        <button class="result-tab" data-tab="seo">
+                            <i class="fas fa-search"></i>
+                            SEO
+                        </button>
+                    </div>
+                    
+                    <div class="results-container">
+                        <div class="results-overview active" id="overviewTab">
+                            <div class="overview-grid">
+                                <div class="overview-card critical">
+                                    <div class="overview-icon">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div class="overview-content">
+                                        <h4>Critical Issues</h4>
+                                        <p class="overview-value">12</p>
+                                        <p class="overview-desc">Requires immediate attention</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="overview-card warning">
+                                    <div class="overview-icon">
+                                        <i class="fas fa-exclamation-circle"></i>
+                                    </div>
+                                    <div class="overview-content">
+                                        <h4>Warnings</h4>
+                                        <p class="overview-value">34</p>
+                                        <p class="overview-desc">Should be addressed</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="overview-card info">
+                                    <div class="overview-icon">
+                                        <i class="fas fa-info-circle"></i>
+                                    </div>
+                                    <div class="overview-content">
+                                        <h4>Suggestions</h4>
+                                        <p class="overview-value">56</p>
+                                        <p class="overview-desc">Improvement opportunities</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="overview-card success">
+                                    <div class="overview-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="overview-content">
+                                        <h4>Passed Tests</h4>
+                                        <p class="overview-value">128</p>
+                                        <p class="overview-desc">All good here!</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="results-chart">
+                                <canvas id="resultsChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="results-tab" id="vulnerabilitiesTab">
+                            <!-- Vulnerability results will be loaded here -->
+                            <div class="empty-state">
+                                <i class="fas fa-shield-alt"></i>
+                                <p>No vulnerability scan results yet</p>
+                                <button class="empty-action-btn" id="runVulnScan">
+                                    Run Security Scan
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="results-tab" id="assetsTab">
+                            <!-- Asset results will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- AI Assistant Panel -->
+        <div class="ai-assistant">
+            <div class="ai-header">
+                <div class="ai-avatar">
+                    <div class="avatar-hologram">
+                        <i class="fas fa-robot"></i>
+                        <div class="hologram-ring"></div>
+                        <div class="hologram-ring2"></div>
+                    </div>
+                    <div class="ai-status">
+                        <div class="status-dot online"></div>
+                        <span>Online</span>
+                    </div>
+                </div>
+                
+                <div class="ai-info">
+                    <h3>Adi AI Assistant</h3>
+                    <p>Powered by Quantum Neural Network</p>
+                </div>
+                
+                <div class="ai-controls">
+                    <button class="ai-control-btn" id="aiVoiceToggle">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button class="ai-control-btn" id="aiThemeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="ai-control-btn" id="aiToggle">
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="ai-body" id="aiBody">
+                <div class="ai-messages" id="aiMessages">
+                    <div class="message ai">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-text">
+                                <p>Hello! I'm Adi, your AI assistant. I can help you with:</p>
+                                <ul>
+                                    <li>Web scraping techniques and strategies</li>
+                                    <li>Security vulnerability analysis</li>
+                                    <li>Tool explanations and optimizations</li>
+                                    <li>Code generation and debugging</li>
+                                    <li>Real-time data analysis</li>
+                                </ul>
+                                <p>How can I assist you today?</p>
+                            </div>
+                            <div class="message-time">12:34 PM</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ai-quick-actions">
+                    <button class="quick-action" data-action="scrape-help">
+                        <i class="fas fa-robot"></i>
+                        <span>Scraping Help</span>
+                    </button>
+                    <button class="quick-action" data-action="security-tips">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Security Tips</span>
+                    </button>
+                    <button class="quick-action" data-action="code-example">
+                        <i class="fas fa-code"></i>
+                        <span>Code Example</span>
+                    </button>
+                    <button class="quick-action" data-action="analyze-results">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analyze Results</span>
+                    </button>
+                </div>
+                
+                <div class="ai-input">
+                    <div class="input-wrapper">
+                        <input type="text" 
+                               id="aiInput" 
+                               placeholder="Ask me anything about web scraping, security, or coding..."
+                               autocomplete="off">
+                        <div class="input-actions">
+                            <button class="input-action-btn" id="aiVoiceInput">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button class="input-action-btn" id="aiSend">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="ai-typing" id="aiTyping">
+                        <div class="typing-indicator">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <span>Adi is typing...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-bolt"></i>
+                        <span>ADI SCRAPPER</span>
+                    </div>
+                    <p class="footer-tagline">Advanced web scraping and security platform</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Features</h4>
+                    <ul>
+                        <li><a href="#">Quantum Scraping</a></li>
+                        <li><a href="#">Security Auditing</a></li>
+                        <li><a href="#">AI Analysis</a></li>
+                        <li><a href="#">Real-time Monitoring</a></li>
+                        <li><a href="#">Advanced Reporting</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">Tutorials</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <div class="creator-card">
+                        <div class="creator-avatar">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="creator-info">
+                            <h4>Created by</h4>
+                            <p class="creator-name">Adixtpy</p>
+                            <p class="creator-title">Lead Developer & Security Expert</p>
+                        </div>
+                    </div>
+                    <p class="copyright">
+                        © 2024 ADI SCRAPPER Quantum Edition v5.0<br>
+                        All rights reserved.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="tech-stack">
+                    <span class="tech-item">Three.js</span>
+                    <span class="tech-item">GSAP</span>
+                    <span class="tech-item">WebGL</span>
+                    <span class="tech-item">AI/ML</span>
+                    <span class="tech-item">Quantum Computing</span>
+                </div>
+                <div class="system-info">
+                    <span id="currentTime">--:--:--</span>
+                    <span>•</span>
+                    <span id="systemUptime">Uptime: 00:00:00</span>
+                    <span>•</span>
+                    <span id="connectionStatus">Connection: Stable</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Modals -->
+    <div class="modal" id="presetModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-sliders-h"></i> Scanner Presets</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Preset content will be loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Audio System -->
+    <audio id="clickSound1" src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3"></audio>
+    <audio id="clickSound2" src="https://assets.mixkit.co/sfx/preview/mixkit-plastic-bubble-click-1124.mp3"></audio>
+    <audio id="clickSound3" src="https://assets.mixkit.co/sfx/preview/mixkit-unlock-game-notification-253.mp3"></audio>
+    <audio id="clickSound4" src="https://assets.mixkit.co/sfx/preview/mixkit-sci-fi-click-901.mp3"></audio>
+    <audio id="clickSound5" src="https://assets.mixkit.co/sfx/preview/mixkit-tech-click-1135.mp3"></audio>
+    <audio id="scanSound" src="https://assets.mixkit.co/sfx/preview/mixkit-sci-fi-scanner-905.mp3"></audio>
+    <audio id="successSound" src="https://assets.mixkit.co/sfx/preview/mixkit-achievement-bell-600.mp3"></audio>
+    <audio id="errorSound" src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3"></audio>
+    <audio id="aiSound" src="https://assets.mixkit.co/sfx/preview/mixkit-robot-bleeps-909.mp3"></audio>
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
